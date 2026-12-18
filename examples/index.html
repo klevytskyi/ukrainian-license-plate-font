@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="uk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ukrainian License Plate Font · AA 1234 AA</title>
+<style>
+  @font-face {
+    font-family: "Ukrainian License Plate Font";
+    src: url("../fonts/UkrainianLicensePlateFont-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-display: swap;
+  }
+  * { box-sizing: border-box }
+  body {
+    margin: 0; padding: 5vw; background: #102645; color: #f6f9ff;
+    font: 1rem/1.6 system-ui, sans-serif; min-height: 100svh;
+    display: grid; place-items: center;
+  }
+  main { width: min(100%, 56rem); min-width: 0 }
+  h1 { font-size: clamp(1.2rem, 3vw, 1.7rem); margin: 0 }
+  p { color: #c5d6ed; margin: .5rem 0 2rem }
+  .plate {
+    margin: .75rem 0 1.6rem; padding: .24em .08em .17em;
+    border-radius: .09em; color: #10151c; background: white;
+    font: 400 clamp(1rem, 17vw, 10.75rem)/1 "Ukrainian License Plate Font", sans-serif;
+    text-align: center; overflow-wrap: anywhere; white-space: pre-wrap;
+  }
+  input {
+    margin-top: .5rem; width: 100%; border: 1px solid #94afcd; border-radius: .5rem;
+    padding: .8rem 1rem; font: inherit; background: #f5f8fc; color: #102645;
+  }
+  input:focus-visible { outline: .2rem solid #ffda12; outline-offset: .2rem }
+  small { display: block; margin-top: .8rem }
+</style>
+<main>
+  <h1>Ukrainian License Plate Font</h1>
+  <p>Спробуйте набрати власний текст. Сторінка працює локально.</p>
+  <div class="plate" id="preview" aria-live="polite">AA 1234 AA</div>
+  <label for="sample">Текст для перегляду</label>
+  <input type="text" id="sample" maxlength="30" value="AA 1234 AA" autocomplete="off" spellcheck="false">
+  <small>А В Е І К М Н О Р С Т Х · A–V, X–Z · 0–9</small>
+</main>
+<script>
+  const sample = document.getElementById("sample");
+  const preview = document.getElementById("preview");
+  sample.addEventListener("input", () => { preview.textContent = sample.value || "\u00a0"; });
+</script>
+</html>
